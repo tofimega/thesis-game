@@ -24,6 +24,10 @@ Overlay="*uid://cpwq3bcmdk2c0"
 
 [debug]
 
+gdscript/warnings/directory_rules={
+"res://addons": 0,
+"res://test": 0
+}
 gdscript/warnings/untyped_declaration=2
 gdscript/warnings/inferred_declaration=2
 

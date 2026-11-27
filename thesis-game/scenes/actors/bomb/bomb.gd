@@ -6,10 +6,10 @@ signal exploded
 signal _bomb_hit_ground
 
 enum BombMode {
-    INACTIVE,
-    CARRIED,
-    AIRBORNE,
-    GROUNDED,
+	INACTIVE,
+	CARRIED,
+	AIRBORNE,
+	GROUNDED,
 }
 
 @export var throw_speed: float = 10
@@ -19,7 +19,7 @@ enum BombMode {
 @export var visual_offset_mult: float = 3
 
 var bomb_mode: BombMode = BombMode.INACTIVE:
-    set = set_bomb_mode
+	set = set_bomb_mode
 
 var _chosen_dir: Vector2
 var _chosen_speed: float
@@ -35,80 +35,80 @@ var _traveled: float = 0
 
 
 func _ready() -> void:
-    bomb_mode = BombMode.INACTIVE
+	bomb_mode = BombMode.INACTIVE
 
 
 func _physics_process(delta: float) -> void:
-    if bomb_mode != BombMode.AIRBORNE: return
-    velocity = _chosen_dir * _chosen_speed
+	if bomb_mode != BombMode.AIRBORNE: return
+	velocity = _chosen_dir * _chosen_speed
 
-    move_and_slide()
-    if _traveled >= _chosen_distance:
-        bomb_mode = BombMode.GROUNDED
-        animated_sprite_2d.offset.y = 0
-        spark.offset.y = 0
-        _bomb_hit_ground.emit()
-        return
-    _traveled += _chosen_speed * delta
-    var offset: float = -sin(remap(_traveled, 0, _chosen_distance, 0, PI)) * visual_offset_mult
-    animated_sprite_2d.offset.y = offset
-    spark.offset.y = offset
+	move_and_slide()
+	if _traveled >= _chosen_distance:
+		bomb_mode = BombMode.GROUNDED
+		animated_sprite_2d.offset.y = 0
+		spark.offset.y = 0
+		_bomb_hit_ground.emit()
+		return
+	_traveled += _chosen_speed * delta
+	var offset: float = -sin(remap(_traveled, 0, _chosen_distance, 0, PI)) * visual_offset_mult
+	animated_sprite_2d.offset.y = offset
+	spark.offset.y = offset
 
 
 func set_bomb_mode(b: BombMode) -> void:
-    bomb_mode = b
-    shadow.visible = true
-    visible = true
-    set_physics_process(false)
+	bomb_mode = b
+	shadow.visible = true
+	visible = true
+	set_physics_process(false)
 
-    match bomb_mode:
-        BombMode.INACTIVE:
-            z_index = 0
-            fuse_1.stop()
-            short_fuse.stop()
-            hit_box.set_deferred("monitoring", false)
-            set_collision_layer_value(3, false)
-            set_collision_mask_value(1, false)
-            visible = false
-        BombMode.CARRIED:
-            z_index = 1
-            shadow.visible = false
-            fuse_1.start()
-            animated_sprite_2d.play("default")
-            hit_box.set_deferred("monitoring", false)
-            set_collision_layer_value(3, false)
-            set_collision_mask_value(1, false)
-        BombMode.AIRBORNE:
-            z_index = 1
-            hit_box.set_deferred("monitoring", false)
-            set_physics_process(true)
-            set_collision_layer_value(3, false)
-            set_collision_mask_value(1, true)
-        BombMode.GROUNDED:
-            z_index = 0
-            hit_box.set_deferred("monitoring", true)
-            set_collision_layer_value(3, true)
-            set_collision_mask_value(1, true)
+	match bomb_mode:
+		BombMode.INACTIVE:
+			z_index = 0
+			fuse_1.stop()
+			short_fuse.stop()
+			hit_box.set_deferred("monitoring", false)
+			set_collision_layer_value(3, false)
+			set_collision_mask_value(1, false)
+			visible = false
+		BombMode.CARRIED:
+			z_index = 1
+			shadow.visible = false
+			fuse_1.start()
+			animated_sprite_2d.play("default")
+			hit_box.set_deferred("monitoring", false)
+			set_collision_layer_value(3, false)
+			set_collision_mask_value(1, false)
+		BombMode.AIRBORNE:
+			z_index = 1
+			hit_box.set_deferred("monitoring", false)
+			set_physics_process(true)
+			set_collision_layer_value(3, false)
+			set_collision_mask_value(1, true)
+		BombMode.GROUNDED:
+			z_index = 0
+			hit_box.set_deferred("monitoring", true)
+			set_collision_layer_value(3, true)
+			set_collision_mask_value(1, true)
 
 
 func setup_throw(direction: Vector2, drop: bool = false) -> void:
-    _chosen_dir = direction
-    _chosen_speed = drop_speed if drop else throw_speed
-    _chosen_distance = max_drop_distance if drop else max_throw_distance
-    _traveled = 0
-    bomb_mode = BombMode.AIRBORNE
+	_chosen_dir = direction
+	_chosen_speed = drop_speed if drop else throw_speed
+	_chosen_distance = max_drop_distance if drop else max_throw_distance
+	_traveled = 0
+	bomb_mode = BombMode.AIRBORNE
 
 
 func begin_short_fuse() -> void:
-    animated_sprite_2d.play("flash")
-    short_fuse.start()
+	animated_sprite_2d.play("flash")
+	short_fuse.start()
 
 
 func explode() -> void:
-    if bomb_mode == BombMode.AIRBORNE: await _bomb_hit_ground
-    exploded.emit()
-    bomb_mode = BombMode.INACTIVE
+	if bomb_mode == BombMode.AIRBORNE: await _bomb_hit_ground
+	exploded.emit()
+	bomb_mode = BombMode.INACTIVE
 
 
 func cancel_explosion() -> void:
-    bomb_mode = BombMode.INACTIVE
+	bomb_mode = BombMode.INACTIVE

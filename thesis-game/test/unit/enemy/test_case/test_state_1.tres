@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TestEnemyState" format=3 uid="uid://dfnm4xogbvdsr"]
+
+[ext_resource type="Script" uid="uid://bngoy70ixfn4o" path="res://test/unit/enemy/test_case/test_state.gd" id="1_ykt37"]
+
+[resource]
+script = ExtResource("1_ykt37")
+signal_switches = Dictionary[StringName, int]({
+&"sig": 0
+})
+anim_name = &"default1"
+can_explode = true
+animation_end_switch = 0
+ignore_block_direction = true
+metadata/_custom_type_script = "uid://bngoy70ixfn4o"

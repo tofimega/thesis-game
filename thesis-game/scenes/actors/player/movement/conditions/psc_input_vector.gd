@@ -11,5 +11,5 @@ extends PlayerStateCondition
 var last_input: Vector2
 
 func is_valid(_player: Player)->bool:
-    last_input = Input.get_vector(left, right, up, down)
-    return last_input.length() > deadzone
+	last_input = Input.get_vector(left, right, up, down)
+	return last_input.length_squared() > deadzone*deadzone

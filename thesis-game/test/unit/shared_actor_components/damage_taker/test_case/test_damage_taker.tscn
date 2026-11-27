@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cadfvasvga3dj"]
+
+[ext_resource type="Script" uid="uid://by3emb6fcj3rt" path="res://scripts/shared_actor_components/damage_taker.gd" id="1_4kakv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgg8m"]
+
+[node name="TestDamageTaker" type="Area2D" unique_id=1561430872 node_paths=PackedStringArray("invincibility_timer")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_4kakv")
+invincible_time = 1.0
+invincibility_timer = NodePath("Timer")
+directional_exlucions = Array[Vector2]([Vector2(0, 90)])
+metadata/_custom_type_script = "uid://by3emb6fcj3rt"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1822016459]
+shape = SubResource("RectangleShape2D_mgg8m")
+
+[node name="Timer" type="Timer" parent="." unique_id=727353986]

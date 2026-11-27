@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cl0o68kbolxpc"]
+
+[ext_resource type="PackedScene" uid="uid://c4fp3up3t84pd" path="res://scenes/actors/enemy/base/enemy.tscn" id="1_efj1j"]
+[ext_resource type="Texture2D" uid="uid://b0bqpl13p1qmi" path="res://assets/images/sprites/PH-enemy.png" id="2_ugqgf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvk4r"]
+atlas = ExtResource("2_ugqgf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lpf32"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvk4r")
+}],
+"loop": 1,
+"name": &"default0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvk4r")
+}],
+"loop": 1,
+"name": &"default1",
+"speed": 5.0
+}]
+
+[node name="Enemy" unique_id=656223141 instance=ExtResource("1_efj1j")]
+counted = true
+
+[node name="AnimationHandler" parent="." index="7" unique_id=1893500937]
+sprite_frames = SubResource("SpriteFrames_lpf32")
+animation = &"default1"
+autoplay = "default0"

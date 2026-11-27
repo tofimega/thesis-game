@@ -447,8 +447,8 @@ metadata/_custom_type_script = "uid://b5ofmh2rfq14f"
 [node name="AnimationHandler" parent="." unique_id=1893500937 node_paths=PackedStringArray("direction") instance=ExtResource("8_hcvpp")]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_q2guw")
-animation = &"walk_up_carry"
-frame_progress = 0.75604373
+animation = &"walk_down_carry"
+frame_progress = 0.49555048
 animations = Dictionary[int, StringName]({
 0: &"stand",
 1: &"stand",
@@ -463,6 +463,7 @@ animations = Dictionary[int, StringName]({
 direction = NodePath("../Direction")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=920848685]
+visible = false
 position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_mgg8m")
 
@@ -474,10 +475,12 @@ knockback_timer = NodePath("../KnockbackTimer")
 metadata/_custom_type_script = "uid://qphgmkvrhto2"
 
 [node name="DamageTaker" type="Area2D" parent="." unique_id=1205574186 node_paths=PackedStringArray("invincibility_timer")]
+visible = false
 collision_mask = 56
 monitorable = false
 script = ExtResource("8_i174x")
 invincibility_timer = NodePath("../InvinTimer")
+allow_bodies = false
 metadata/_custom_type_script = "uid://by3emb6fcj3rt"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageTaker" unique_id=460364455]

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bmaf0owjnqr0r"]
+
+[ext_resource type="PackedScene" uid="uid://cadfvasvga3dj" path="res://test/unit/shared_actor_components/damage_taker/test_case/test_damage_taker.tscn" id="1_tc60p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgg8m"]
+
+[node name="TestScene" type="Node2D" unique_id=2121240847]
+
+[node name="DirectionOut" type="Marker2D" parent="." unique_id=1829491610]
+position = Vector2(-12.719788, 0.19611359)
+
+[node name="DirectionIn" type="Marker2D" parent="." unique_id=1199877631]
+position = Vector2(12.823341, 0.19611359)
+
+[node name="Away" type="Marker2D" parent="." unique_id=157685192]
+position = Vector2(-134, -45)
+
+[node name="TestDamageTaker" parent="." unique_id=1561430872 instance=ExtResource("1_tc60p")]
+
+[node name="TestArea" type="Area2D" parent="." unique_id=1687587611]
+position = Vector2(-85, -31)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestArea" unique_id=107090813]
+shape = SubResource("RectangleShape2D_mgg8m")
+
+[node name="TestBody" type="AnimatableBody2D" parent="." unique_id=379304790]
+position = Vector2(-84, 38)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestBody" unique_id=1781750485]
+shape = SubResource("RectangleShape2D_mgg8m")
