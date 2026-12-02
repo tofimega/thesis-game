@@ -4,7 +4,7 @@ extends GutTest
 func after_each() -> void:
 	SceneControl.current_scene.queue_free()
 	SceneControl.loaded_scene_path = ""
-	await wait_frames(1)
+	await wait_idle_frames(1)
 
 
 func test_begin_game() -> void:

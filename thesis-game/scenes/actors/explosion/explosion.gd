@@ -5,16 +5,16 @@ extends Area2D
 
 
 func spawn(pos: Vector2) -> void:
-    global_position = pos
-    visible = true
-    set_deferred("monitorable", true)
-    timer.start()
+	global_position = pos
+	visible = true
+	set_deferred("monitorable", true)
+	timer.start()
 
 
 func stop() -> void:
-    visible = false
-    set_deferred("monitorable", false)
+	visible = false
+	set_deferred("monitorable", false)
 
 
 func _on_timer_timeout() -> void:
-    stop()
+	stop()

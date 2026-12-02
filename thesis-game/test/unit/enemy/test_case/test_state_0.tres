@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="TestEnemyState" format=3 uid="uid://dk7tlecullb8m"]
 
-[ext_resource type="Script" uid="uid://bngoy70ixfn4o" path="res://test/unit/enemy/test_case/test_state.gd" id="1_7tulk"]
+[ext_resource type="Script" uid="uid://bngoy70ixfn4o" path="res://test/unit/enemy/test_case/_test_state.gd" id="1_7tulk"]
 
 [resource]
 script = ExtResource("1_7tulk")

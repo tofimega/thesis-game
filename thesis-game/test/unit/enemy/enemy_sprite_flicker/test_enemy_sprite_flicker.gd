@@ -7,6 +7,7 @@ var test_case: Flickerer
 
 func before_each() -> void:
 	var n: Enemy = add_child_autoqfree(TEST_ENEMY.instantiate())
+	n.set_physics_process(false)
 	test_case = n.sprite_flicker
 	wait_process_frames(1)
 
