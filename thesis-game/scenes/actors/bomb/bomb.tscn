@@ -70,6 +70,8 @@ collision_mask = 129
 motion_mode = 1
 script = ExtResource("1_bkw70")
 throw_speed = 100.0
+drop_speed = 50.0
+max_drop_distance = 20.0
 visual_offset_mult = 10.0
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1506567284]

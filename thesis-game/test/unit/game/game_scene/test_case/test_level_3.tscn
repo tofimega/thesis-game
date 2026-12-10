@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d2nm6i4ad7v5i"]
+
+[ext_resource type="PackedScene" uid="uid://bedknwwgpddhc" path="res://scenes/game/level/level.tscn" id="1_j6r1n"]
+[ext_resource type="PackedScene" uid="uid://ctnfjng6hqk8g" path="res://scenes/game/level/room/room.tscn" id="2_vjlif"]
+
+[node name="TestLevel" unique_id=440849579 instance=ExtResource("1_j6r1n")]
+
+[node name="Room" parent="Rooms" parent_id_path=PackedInt32Array(791553573) index="0" unique_id=577419168 instance=ExtResource("2_vjlif")]
+
+[node name="Room2" parent="Rooms" parent_id_path=PackedInt32Array(791553573) index="1" unique_id=962311087 instance=ExtResource("2_vjlif")]
+position = Vector2(0, -176)

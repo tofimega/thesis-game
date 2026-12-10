@@ -60,7 +60,6 @@ func set_bomb_mode(b: BombMode) -> void:
 	shadow.visible = true
 	visible = true
 	set_physics_process(false)
-
 	match bomb_mode:
 		BombMode.INACTIVE:
 			z_index = 0

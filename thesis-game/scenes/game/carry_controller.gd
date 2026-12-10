@@ -20,6 +20,10 @@ func on_explosion() -> void:
 	player.reset_carry_state()
 	explosion.spawn(bomb.global_position)
 
+func try_drop()->void:
+	if bomb.bomb_mode != Bomb.BombMode.CARRIED: return
+	player.do_drop()
+
 
 func stop() -> void:
 	player.reset_carry_state()

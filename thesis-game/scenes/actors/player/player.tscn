@@ -532,4 +532,5 @@ metadata/_custom_type_script = "uid://dlyvegrsfhjry"
 [connection signal="iframes_over" from="DamageTaker" to="AnimationHandler" method="set_flicker" binds= [false]]
 [connection signal="carry_set" from="CarryHandler" to="AnimationHandler" method="_on_carry_state_changed"]
 [connection signal="try_carry" from="CarryHandler" to="." method="_try_carry"]
+[connection signal="try_drop" from="CarryHandler" to="." method="_try_drop"]
 [connection signal="try_throw" from="CarryHandler" to="." method="_try_throw"]

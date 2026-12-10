@@ -121,3 +121,4 @@ shape = SubResource("CircleShape2D_vx4jr")
 [node name="AnimationHandler" parent="." index="9" unique_id=1893500937]
 sprite_frames = SubResource("SpriteFrames_ogaiy")
 animation = &"block_right"
+autoplay = ""

@@ -25,17 +25,17 @@ func initialize_game(level_index: int, level_map: LevelMap = null) -> void:
 
 
 func load_level(index: int) -> void:
-	assert(level_map.map.size() > index)
+	assert(level_map.map.size() > index, "Level map has no level with index "+str(index))
 	_level_index = index
 	clear_level()
 	var level_scene: PackedScene = load(level_map.map[_level_index])
 
-	set_player_powerup(find_powerup(index))
+	set_player_powerup(find_powerup(index-1))
 	if last_powerup !=null:
 		SceneControl.powerup_icon.texture = last_powerup.get_texture()
 		SceneControl.powerup_icon.visible = true
 
-	assert(level_scene.can_instantiate())
+	assert(level_scene.can_instantiate(), "Level scene ("+level_scene.resource_path+") could not be loaded")
 	_current_level = level_scene.instantiate()
 	_level_holder.add_child(_current_level)
 	_current_level.room_over.connect(next_room)
@@ -44,7 +44,7 @@ func load_level(index: int) -> void:
 
 
 func find_powerup(index: int) -> PowerupInfo:
-	var unlocked_powerups: Array = level_map.unlock_power_on_clear.keys().filter(func(k: int) -> bool: return k < index)
+	var unlocked_powerups: Array = level_map.unlock_power_on_clear.keys().filter(func(k: int) -> bool: return k <= index)
 	if !unlocked_powerups.is_empty():
 		var p: PowerupInfo = level_map.unlock_power_on_clear[unlocked_powerups.max()]
 		if p == last_powerup:
@@ -72,9 +72,12 @@ func next_room() -> void:
 
 	await create_tween().tween_property(camera_2d, "position", Vector2(0, room_pos), abs(room_pos - camera_2d.position.y) / camera_scroll_speed).finished
 	#load next room
-	var spawn_point: Vector2 = _current_level.load_next_room().global_position
+	var spawn_point: Marker2D = _current_level.load_next_room()
+	if spawn_point == null:
+		push_error("Level failed to load next room")
+		return
 	# spawn player
-	_player.global_position = spawn_point
+	_player.global_position = spawn_point.global_position
 	carry_controller.start()
 
 
@@ -124,7 +127,7 @@ func level_end_sequence() -> void:
 	_current_level._current_room.wall.visible = false
 	await results_screen.display_level_text(_level_index + 1)
 	await get_tree().create_timer(1).timeout
-	var p: PowerupInfo = find_powerup(_level_index + 1)
+	var p: PowerupInfo = find_powerup(_level_index)
 	if p != null:
 		set_player_powerup(p)
 		await results_screen.display_powerup_text(p.powerup_name)

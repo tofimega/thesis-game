@@ -3,4 +3,4 @@ extends PlayerMovementState
 
 
 func process_movement(_player: Player) -> void:
-    pass
+	pass

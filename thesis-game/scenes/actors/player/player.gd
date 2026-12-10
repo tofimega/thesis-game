@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 signal want_throw
 signal want_carry
+signal want_drop
 
 enum State {
 	SPAWN,
@@ -68,6 +69,13 @@ func do_carry(bomb: Bomb) -> void:
 	pickup_timer.start()
 
 
+func do_drop() -> void:
+	var bomb: Bomb = get_node(carry_handler.remote_path)
+	carry_handler.clear_carry()
+	bomb.global_position = global_position
+	bomb.setup_throw(direction.get_vector(), true)
+
+
 func do_throw() -> void:
 	var bomb: Bomb = get_node(carry_handler.remote_path)
 	carry_handler.clear_carry()
@@ -76,13 +84,17 @@ func do_throw() -> void:
 	throw_timer.start()
 
 
+func reset_carry_state() -> void:
+	carry_handler.clear_carry()
+
+
+func _try_drop() -> void:
+	want_drop.emit()
+
+
 func _try_throw() -> void:
 	match _get_movement_state():
 		State.WALK, State.IDLE: want_throw.emit()
-
-
-func reset_carry_state() -> void:
-	carry_handler.clear_carry()
 
 
 func _try_carry() -> void:

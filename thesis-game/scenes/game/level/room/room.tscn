@@ -28,6 +28,20 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_4ku41")
 
+[sub_resource type="GDScript" id="GDScript_5qbh8"]
+resource_name = "auto_placeholder"
+script/source = "@tool
+extends Node2D
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_CHILD_ORDER_CHANGED:
+			if ! Engine.is_editor_hint(): return
+			for n: Node in get_children():
+				if n.scene_file_path != \"\":
+					n.set_scene_instance_load_placeholder(true)
+"
+
 [node name="Room" type="Node2D" unique_id=577419168]
 y_sort_enabled = true
 script = ExtResource("1_4ku41")
@@ -60,6 +74,7 @@ navigation_enabled = false
 
 [node name="Dynamic" type="Node2D" parent="Offset" unique_id=881910093]
 y_sort_enabled = true
+script = SubResource("GDScript_5qbh8")
 
 [node name="PlayerSpawn" type="Marker2D" parent="Offset" unique_id=1866701011]
 position = Vector2(216, 152)

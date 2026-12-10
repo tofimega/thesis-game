@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ded8r02afibch"]
+
+[ext_resource type="PackedScene" uid="uid://bedknwwgpddhc" path="res://scenes/game/level/level.tscn" id="1_5qbh8"]
+[ext_resource type="PackedScene" uid="uid://ctnfjng6hqk8g" path="res://scenes/game/level/room/room.tscn" id="2_ts1so"]
+[ext_resource type="Script" uid="uid://d38l3406whcop" path="res://scenes/actors/enemy/base/enemy_state.gd" id="3_k5sf7"]
+[ext_resource type="Script" uid="uid://cp34gpye2dojy" path="res://scenes/actors/enemy/shield/states/wait_for_timeout.gd" id="4_c1jux"]
+
+[sub_resource type="Resource" id="Resource_k5sf7"]
+script = ExtResource("4_c1jux")
+wait_time = 999999.0
+anim_name = &"default0"
+can_hurt = false
+metadata/_custom_type_script = "uid://cp34gpye2dojy"
+
+[node name="TestLevel" unique_id=440849579 instance=ExtResource("1_5qbh8")]
+
+[node name="Room" parent="Rooms" parent_id_path=PackedInt32Array(791553573) index="0" unique_id=577419168 instance=ExtResource("2_ts1so")]
+
+[node name="DeleteMe" type="Node" parent="Rooms/Room/Offset/Dynamic" parent_id_path=PackedInt32Array(577419168, 881910093) index="0" unique_id=2087585054]
+
+[node name="DeleteMe2" type="Node" parent="Rooms/Room/Offset/Dynamic" parent_id_path=PackedInt32Array(577419168, 881910093) index="1" unique_id=1881963014]
+
+[node name="DeleteMe3" type="Node" parent="Rooms/Room/Offset/Dynamic" parent_id_path=PackedInt32Array(577419168, 881910093) index="2" unique_id=1398375603]
+
+[node name="DeleteMe4" type="Node" parent="Rooms/Room/Offset/Dynamic" parent_id_path=PackedInt32Array(577419168, 881910093) index="3" unique_id=1826650767]
+
+[node name="Room2" parent="Rooms" parent_id_path=PackedInt32Array(791553573) index="1" unique_id=962311087 instance=ExtResource("2_ts1so")]
+position = Vector2(0, -176)
+
+[node name="CreateMe" parent="Rooms/Room2/Offset/Dynamic" parent_id_path=PackedInt32Array(962311087, 881910093) index="0" unique_id=656223141 instance_placeholder="res://test/unit/enemy/test_case/test_enemy.tscn"]
+states = Array[ExtResource("3_k5sf7")]([SubResource("Resource_k5sf7")])
+
+[node name="CreateMe2" parent="Rooms/Room2/Offset/Dynamic" parent_id_path=PackedInt32Array(962311087, 881910093) index="1" unique_id=659677178 instance_placeholder="res://test/unit/enemy/test_case/test_enemy.tscn"]
+states = Array[ExtResource("3_k5sf7")]([SubResource("Resource_k5sf7")])
+
+[node name="CreateMe3" parent="Rooms/Room2/Offset/Dynamic" parent_id_path=PackedInt32Array(962311087, 881910093) index="2" unique_id=1483886603 instance_placeholder="res://test/unit/enemy/test_case/test_enemy.tscn"]
+states = Array[ExtResource("3_k5sf7")]([SubResource("Resource_k5sf7")])
+
+[node name="CreateMe4" parent="Rooms/Room2/Offset/Dynamic" parent_id_path=PackedInt32Array(962311087, 881910093) index="3" unique_id=390100552 instance_placeholder="res://test/unit/enemy/test_case/test_enemy.tscn"]
+states = Array[ExtResource("3_k5sf7")]([SubResource("Resource_k5sf7")])
+
+[node name="CreateMe5" parent="Rooms/Room2/Offset/Dynamic" parent_id_path=PackedInt32Array(962311087, 881910093) index="4" unique_id=983447012 instance_placeholder="res://test/unit/enemy/test_case/test_enemy.tscn"]
+states = Array[ExtResource("3_k5sf7")]([SubResource("Resource_k5sf7")])
+
+[editable path="Rooms/Room"]
+[editable path="Rooms/Room2"]
