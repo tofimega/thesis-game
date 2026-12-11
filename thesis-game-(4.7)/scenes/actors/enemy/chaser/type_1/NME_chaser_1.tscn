@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://5psv0to4oigy"]
+
+[ext_resource type="PackedScene" uid="uid://c4fp3up3t84pd" path="res://scenes/actors/enemy/base/enemy.tscn" id="1_l1883"]
+[ext_resource type="Script" uid="uid://d38l3406whcop" path="res://scenes/actors/enemy/base/enemy_state.gd" id="2_wc1rh"]
+[ext_resource type="Script" uid="uid://cjyy862upicdc" path="res://scenes/actors/enemy/chaser/states/patrol_state.gd" id="3_p6hnf"]
+[ext_resource type="Script" uid="uid://ct0ux2q15g2j1" path="res://scenes/actors/enemy/chaser/states/turn_state.gd" id="4_d3sbm"]
+[ext_resource type="Script" uid="uid://u2y7k0m5uym4" path="res://scenes/actors/enemy/chaser/states/hop_state.gd" id="5_p5tfw"]
+[ext_resource type="Script" uid="uid://burusmb7lccmc" path="res://scenes/actors/enemy/chaser/states/bounce_state.gd" id="6_07s2y"]
+[ext_resource type="Script" uid="uid://dh6exbwf7pf8n" path="res://scenes/actors/enemy/chaser/states/animate_state.gd" id="7_me4i1"]
+[ext_resource type="Texture2D" uid="uid://bug2edgvrcoud" path="res://assets/images/sprites/enemy/chaser_walk.png" id="8_d3sbm"]
+[ext_resource type="Texture2D" uid="uid://dq4etqoupd40r" path="res://assets/images/sprites/enemy/PH_enemy_shield.png" id="8_p5tfw"]
+
+[sub_resource type="Resource" id="Resource_hwvj8"]
+script = ExtResource("3_p6hnf")
+velocity = 15.0
+raycast = NodePath("PlayerDetection")
+ignore_raycast_layers = 1
+signal_switches = Dictionary[StringName, int]({
+&"player_detected": 2,
+&"wall_hit": 1
+})
+metadata/_custom_type_script = "uid://cjyy862upicdc"
+
+[sub_resource type="Resource" id="Resource_00esy"]
+script = ExtResource("4_d3sbm")
+animation_end_switch = 0
+metadata/_custom_type_script = "uid://ct0ux2q15g2j1"
+
+[sub_resource type="Resource" id="Resource_htv18"]
+script = ExtResource("5_p5tfw")
+timer = NodePath("HopTimer")
+signal_switches = Dictionary[StringName, int]({
+&"time_over": 3
+})
+metadata/_custom_type_script = "uid://u2y7k0m5uym4"
+
+[sub_resource type="Resource" id="Resource_dk6nt"]
+script = ExtResource("3_p6hnf")
+velocity = 90.0
+player_detection_range = 0.0
+raycast = NodePath("PlayerDetection")
+ignore_raycast_layers = null
+signal_switches = Dictionary[StringName, int]({
+&"wall_hit": 4
+})
+metadata/_custom_type_script = "uid://cjyy862upicdc"
+
+[sub_resource type="Resource" id="Resource_jortu"]
+script = ExtResource("6_07s2y")
+distance = 8.0
+timer = NodePath("BounceTimer")
+signal_switches = Dictionary[StringName, int]({
+&"time_over": 5
+})
+can_explode = true
+metadata/_custom_type_script = "uid://burusmb7lccmc"
+
+[sub_resource type="Resource" id="Resource_61v2t"]
+script = ExtResource("7_me4i1")
+timer = NodePath("DizzyTimer")
+signal_switches = Dictionary[StringName, int]({
+&"time_over": 6
+})
+can_explode = true
+metadata/_custom_type_script = "uid://dh6exbwf7pf8n"
+
+[sub_resource type="Resource" id="Resource_2qy7h"]
+script = ExtResource("7_me4i1")
+animation_end_switch = 0
+metadata/_custom_type_script = "uid://dh6exbwf7pf8n"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mgg8m"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p5tfw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_07s2y"]
+radius = 7.071068
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5tfw"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07s2y"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_me4i1"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwvj8"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00esy"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htv18"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk6nt"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jortu"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61v2t"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qy7h"]
+atlas = ExtResource("8_d3sbm")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_urqa0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5tfw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07s2y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_me4i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwvj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00esy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htv18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk6nt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jortu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61v2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qy7h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Chaser_1" unique_id=656223141 instance=ExtResource("1_l1883")]
+states = Array[ExtResource("2_wc1rh")]([SubResource("Resource_hwvj8"), SubResource("Resource_00esy"), SubResource("Resource_htv18"), SubResource("Resource_dk6nt"), SubResource("Resource_jortu"), SubResource("Resource_61v2t"), SubResource("Resource_2qy7h")])
+counted = true
+
+[node name="DamageTaker" parent="." index="1" unique_id=1397366735]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageTaker" index="0" unique_id=1917954894]
+shape = SubResource("CircleShape2D_mgg8m")
+
+[node name="BombDamageTaker" parent="." index="2" unique_id=2119286083]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BombDamageTaker" index="0" unique_id=263019094]
+shape = SubResource("CircleShape2D_p5tfw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(1012384815) index="0" unique_id=724971920]
+z_index = 1
+shape = SubResource("CircleShape2D_07s2y")
+debug_color = Color(0.99999994, 0.007172685, 0.07558925, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="5" unique_id=1764313750]
+visible = false
+shape = SubResource("CircleShape2D_mgg8m")
+
+[node name="Sprite2D" type="Sprite2D" parent="Direction" parent_id_path=PackedInt32Array(642759767) index="0" unique_id=1746270323]
+z_index = 1
+scale = Vector2(0.5, 1)
+texture = ExtResource("8_p5tfw")
+offset = Vector2(7, -7)
+
+[node name="Sprite2D" parent="." index="7" unique_id=1552092155]
+offset = Vector2(0, -1)
+
+[node name="PlayerDetection" type="RayCast2D" parent="." index="8" unique_id=1815380233]
+target_position = Vector2(64, 0)
+collision_mask = 3
+
+[node name="HopTimer" type="Timer" parent="." index="9" unique_id=20551572]
+wait_time = 0.5
+one_shot = true
+
+[node name="BounceTimer" type="Timer" parent="." index="10" unique_id=2133184319]
+wait_time = 0.5
+one_shot = true
+
+[node name="DizzyTimer" type="Timer" parent="." index="11" unique_id=1733681963]
+wait_time = 5.0
+one_shot = true
+
+[node name="AnimationHandler" parent="." index="12" unique_id=1893500937 node_paths=PackedStringArray("direction")]
+sprite_frames = SubResource("SpriteFrames_urqa0")
+frame_progress = 0.7133741
+direction = NodePath("../Direction")
+

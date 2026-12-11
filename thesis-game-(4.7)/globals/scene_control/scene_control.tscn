@@ -1,0 +1,256 @@
+[gd_scene format=3 uid="uid://56ax0f0nnbmf"]
+
+[ext_resource type="Script" uid="uid://b0xkjwhq6fbad" path="res://globals/scene_control/scene_control.gd" id="1_rmhsi"]
+[ext_resource type="Shader" uid="uid://c5h0ok6hf0bv" path="res://addons/crt_shader/crt_shader_noscan.gdshader" id="2_tg413"]
+[ext_resource type="FontFile" uid="uid://dco61gxck188a" path="res://assets/fonts/dogica/TTF/dogicapixel.ttf" id="3_75m3m"]
+[ext_resource type="Script" uid="uid://cngwpf31ptsw6" path="res://addons/scrolling_text/scrolling_text.gd" id="4_hb684"]
+[ext_resource type="Texture2D" uid="uid://cs8a00k6md0iv" path="res://assets/images/sprites/PH_life_counter.png" id="5_75m3m"]
+[ext_resource type="Script" uid="uid://bxa4jy5jncu7y" path="res://globals/scene_control/health_sprite.gd" id="6_hb684"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5smwh"]
+viewport_path = NodePath("GameRaw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y5v3l"]
+resource_local_to_scene = true
+shader = ExtResource("2_tg413")
+shader_parameter/tex = SubResource("ViewportTexture_5smwh")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.5
+shader_parameter/color_offset = -0.3409999924475
+shader_parameter/mask_brightness = 0.3550000168625
+shader_parameter/aspect = 0.9530000215175
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_y5v3l"]
+viewport_path = NodePath("TextRaw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wfv0q"]
+resource_local_to_scene = true
+shader = ExtResource("2_tg413")
+shader_parameter/tex = SubResource("ViewportTexture_y5v3l")
+shader_parameter/mask_type = 1
+shader_parameter/curve = 0.1250000059375
+shader_parameter/color_offset = 0.5
+shader_parameter/mask_brightness = 0.8310000394725
+shader_parameter/aspect = 0.8830000181925
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_hb684"]
+viewport_path = NodePath("HealthRaw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hb684"]
+resource_local_to_scene = true
+shader = ExtResource("2_tg413")
+shader_parameter/tex = SubResource("ViewportTexture_hb684")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.3410000161975
+shader_parameter/color_offset = -0.5
+shader_parameter/mask_brightness = 0.17600000836
+shader_parameter/aspect = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75m3m"]
+atlas = ExtResource("5_75m3m")
+region = Rect2(216, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hb684"]
+atlas = ExtResource("5_75m3m")
+region = Rect2(144, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5v3l"]
+atlas = ExtResource("5_75m3m")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfv0q"]
+atlas = ExtResource("5_75m3m")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mgg8m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75m3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hb684")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5v3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfv0q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_wfv0q"]
+viewport_path = NodePath("PowerupRaw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f5ibx"]
+resource_local_to_scene = true
+shader = ExtResource("2_tg413")
+shader_parameter/tex = SubResource("ViewportTexture_wfv0q")
+shader_parameter/mask_type = 5
+shader_parameter/curve = 0.3410000161975
+shader_parameter/color_offset = -0.5
+shader_parameter/mask_brightness = 0.17600000836
+shader_parameter/aspect = 1.0
+
+[node name="SceneControl" type="Node" unique_id=1014466701]
+script = ExtResource("1_rmhsi")
+
+[node name="GameRaw" type="SubViewport" parent="." unique_id=1845517046]
+disable_3d = true
+snap_2d_transforms_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(240, 180)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="GameRaw" unique_id=1008411432]
+layer = 2
+
+[node name="LoadingScreen" type="ColorRect" parent="GameRaw/CanvasLayer" unique_id=1516378544]
+z_index = 1000
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="GameView" type="SubViewport" parent="." unique_id=211576642]
+disable_3d = true
+transparent_bg = true
+snap_2d_transforms_to_pixel = true
+gui_disable_input = true
+size = Vector2i(720, 540)
+
+[node name="ColorRect" type="ColorRect" parent="GameView" unique_id=954705909]
+material = SubResource("ShaderMaterial_y5v3l")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextRaw" type="SubViewport" parent="." unique_id=1403972627]
+disable_3d = true
+snap_2d_transforms_to_pixel = true
+gui_disable_input = true
+size = Vector2i(72, 20)
+
+[node name="ColorRect" type="ColorRect" parent="TextRaw" unique_id=1648272644]
+custom_minimum_size = Vector2(0, 20)
+clip_contents = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[node name="Label" type="RichTextLabel" parent="TextRaw/ColorRect" unique_id=605832223]
+custom_minimum_size = Vector2(64, 20)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.88283396, 0.47867638, 0.20078021, 1)
+theme_override_fonts/normal_font = ExtResource("3_75m3m")
+text = "TEXT"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+script = ExtResource("4_hb684")
+scroll_speed = 30.0
+
+[node name="InfoText" type="SubViewport" parent="." unique_id=1036699913]
+disable_3d = true
+transparent_bg = true
+snap_2d_transforms_to_pixel = true
+gui_disable_input = true
+size = Vector2i(144, 40)
+
+[node name="ColorRect" type="ColorRect" parent="InfoText" unique_id=1865362153]
+material = SubResource("ShaderMaterial_wfv0q")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthDisplay" type="SubViewport" parent="." unique_id=1549155797]
+disable_3d = true
+transparent_bg = true
+snap_2d_transforms_to_pixel = true
+gui_disable_input = true
+size = Vector2i(216, 216)
+
+[node name="ColorRect" type="ColorRect" parent="HealthDisplay" unique_id=1504041746]
+material = SubResource("ShaderMaterial_hb684")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthRaw" type="SubViewport" parent="." unique_id=404889759]
+gui_disable_input = true
+size = Vector2i(72, 72)
+
+[node name="ColorRect" type="ColorRect" parent="HealthRaw" unique_id=1033442065]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.10747976, 0.10747973, 0.10747973, 1)
+
+[node name="HealthSprite" type="AnimatedSprite2D" parent="HealthRaw/ColorRect" unique_id=613295125]
+sprite_frames = SubResource("SpriteFrames_mgg8m")
+centered = false
+script = ExtResource("6_hb684")
+
+[node name="PowerupRaw" type="SubViewport" parent="." unique_id=444995788]
+size = Vector2i(72, 72)
+
+[node name="ColorRect" type="ColorRect" parent="PowerupRaw" unique_id=584588981]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.105882354, 0.105882354, 0.105882354, 1)
+
+[node name="TextureRect" type="TextureRect" parent="PowerupRaw/ColorRect" unique_id=63240759]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="PowerupDisplay" type="SubViewport" parent="." unique_id=218257854]
+disable_3d = true
+transparent_bg = true
+snap_2d_transforms_to_pixel = true
+size = Vector2i(216, 216)
+
+[node name="ColorRect" type="ColorRect" parent="PowerupDisplay" unique_id=466020041]
+material = SubResource("ShaderMaterial_f5ibx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

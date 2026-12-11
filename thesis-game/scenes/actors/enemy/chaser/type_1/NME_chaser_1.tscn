@@ -205,8 +205,6 @@ one_shot = true
 wait_time = 5.0
 one_shot = true
 
-[node name="AnimationHandler" parent="." index="12" unique_id=1893500937 node_paths=PackedStringArray("direction")]
+[node name="AnimationHandler" parent="." index="12" unique_id=1893500937]
 sprite_frames = SubResource("SpriteFrames_urqa0")
 frame_progress = 0.7133741
-direction = NodePath("../Direction")
-

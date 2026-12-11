@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://duufvf2275q3y"]
+
+[ext_resource type="Script" uid="uid://dcikvaw0p266" path="res://scenes/actors/bomb/bomb.gd" id="1_bkw70"]
+[ext_resource type="Texture2D" uid="uid://bqumgaw7oq038" path="res://assets/images/sprites/bomb/bomb.png" id="1_ei48f"]
+[ext_resource type="Texture2D" uid="uid://cxysss2857v3e" path="res://assets/images/sprites/shadow.png" id="3_2frx6"]
+[ext_resource type="Texture2D" uid="uid://d1sqssrp25tpd" path="res://assets/images/sprites/spark.png" id="4_nc5uk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkw70"]
+atlas = ExtResource("1_ei48f")
+region = Rect2(0, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2frx6"]
+atlas = ExtResource("1_ei48f")
+region = Rect2(16, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nc5uk"]
+atlas = ExtResource("1_ei48f")
+region = Rect2(32, 0, 16, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mgg8m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkw70")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2frx6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nc5uk")
+}],
+"loop": 1,
+"name": &"flash",
+"speed": 15.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuc4h"]
+atlas = ExtResource("4_nc5uk")
+region = Rect2(0, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u045y"]
+atlas = ExtResource("4_nc5uk")
+region = Rect2(3, 0, 3, 3)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hcvpp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuc4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u045y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mgg8m"]
+radius = 7.0
+
+[node name="Bomb" type="CharacterBody2D" unique_id=194360528]
+collision_layer = 4
+collision_mask = 129
+motion_mode = 1
+script = ExtResource("1_bkw70")
+throw_speed = 100.0
+drop_speed = 50.0
+max_drop_distance = 20.0
+visual_offset_mult = 10.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1506567284]
+position = Vector2(0, 1)
+texture = ExtResource("3_2frx6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2032228585]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_mgg8m")
+
+[node name="Spark" type="AnimatedSprite2D" parent="." unique_id=634066349]
+position = Vector2(4, -17)
+sprite_frames = SubResource("SpriteFrames_hcvpp")
+autoplay = "default"
+frame_progress = 0.5070601
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2018837234]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_mgg8m")
+
+[node name="Fuse1" type="Timer" parent="." unique_id=835242506]
+wait_time = 1.5
+one_shot = true
+
+[node name="ShortFuse" type="Timer" parent="." unique_id=769286796]
+wait_time = 0.7
+one_shot = true
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1608378884]
+collision_layer = 0
+collision_mask = 256
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1214804335]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_mgg8m")
+
+[connection signal="timeout" from="Fuse1" to="." method="begin_short_fuse"]
+[connection signal="timeout" from="ShortFuse" to="." method="explode"]
+[connection signal="area_entered" from="HitBox" to="." method="explode" unbinds=1]
+[connection signal="body_entered" from="HitBox" to="." method="explode" unbinds=1]
