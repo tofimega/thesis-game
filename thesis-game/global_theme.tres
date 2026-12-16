@@ -1,5 +1,9 @@
 [gd_resource type="Theme" format=3 uid="uid://7irkfixs6pnw"]
 
+[ext_resource type="AudioStream" uid="uid://dnwap8odowew8" path="res://assets/audio/button_select.wav" id="1_ofusn"]
+[ext_resource type="AudioStream" uid="uid://ctm7b5xgtpdui" path="res://assets/audio/button_disabled.wav" id="2_ap137"]
+[ext_resource type="AudioStream" uid="uid://cnt7dcamsns62" path="res://assets/audio/button_press.wav" id="2_l7yju"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2q5q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_amlv4"]
@@ -15,5 +19,8 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [resource]
+BaseButton/sounds/focus_sound = ExtResource("1_ofusn")
+BaseButton/sounds/pressed_disabled_sound = ExtResource("2_ap137")
+BaseButton/sounds/pressed_sound = ExtResource("2_l7yju")
 Panel/styles/focused = SubResource("StyleBoxFlat_j2q5q")
 Panel/styles/panel = SubResource("StyleBoxFlat_amlv4")

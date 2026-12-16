@@ -42,14 +42,17 @@
             "id": "a728baeea8fd8c5f",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "enemy design/chaser enemy.md",
-                "mode": "source",
-                "source": false
+                "file": "Architecture/Hierarchy.canvas",
+                "viewState": {
+                  "x": 323.29347855671193,
+                  "y": 699.9783181738931,
+                  "zoom": -0.9999999999999998
+                }
               },
-              "icon": "lucide-file",
-              "title": "chaser enemy"
+              "icon": "lucide-layout-dashboard",
+              "title": "Hierarchy"
             }
           },
           {
@@ -126,7 +129,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 532.5
+    "width": 532.5,
+    "collapsed": true
   },
   "right": {
     "id": "f6ea3ed582c6a915",
@@ -233,8 +237,15 @@
   },
   "active": "a728baeea8fd8c5f",
   "lastOpenFiles": [
-    "enemy design/shield enemy.md",
+    "Architecture/1. Systems.md",
+    "Architecture/3. Levels.md",
+    "Architecture/Globals/SceneControl.md",
+    "Architecture/0. Notes.md",
+    "Architecture/Enemy/BehaviorDriver.md",
+    "soft req/GameScene.md",
+    "soft req/Level Select (MenuScene).md",
     "enemy design/chaser enemy.md",
+    "enemy design/shield enemy.md",
     "Player animation.md",
     "enemy design",
     "Architecture/Bomb/Hierarchy.canvas",
@@ -247,25 +258,18 @@
     "Architecture/Player/Player script.md",
     "Architecture/Player/Carry handler.md",
     "soft req/player",
-    "Architecture/1. Systems.md",
-    "Architecture/3. Levels.md",
     "Architecture/Scenes/GameScene.md",
     "soft req/SceneControl.md",
     "soft req/MenuScene.md",
     "Architecture/Scenes/MenuScene.md",
-    "Architecture/Globals/SceneControl.md",
     "soft req/SaveGame.md",
-    "soft req/Level Select (MenuScene).md",
-    "soft req/GameScene.md",
     "Architecture/Shared components/Death handler.md",
     "Architecture/Globals/SaveGame.md",
     "soft req",
     "Architecture/Hierarchy.canvas",
-    "Architecture/0. Notes.md",
     "Architecture/Level/Room.md",
     "Architecture/Level/Level.md",
     "Architecture/Level/Player Spawn.md",
-    "Architecture/Level/Spawned Scene.md",
     "Architecture/Resources",
     "Architecture/Enemy/Hierarchy.canvas",
     "Architecture/Enemy",

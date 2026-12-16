@@ -447,8 +447,8 @@ metadata/_custom_type_script = "uid://b5ofmh2rfq14f"
 [node name="AnimationHandler" parent="." unique_id=1893500937 node_paths=PackedStringArray("direction") instance=ExtResource("8_hcvpp")]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_q2guw")
-animation = &"walk_down_carry"
-frame_progress = 0.49555048
+animation = &"walk_left"
+frame_progress = 0.056664735
 animations = Dictionary[int, StringName]({
 0: &"stand",
 1: &"stand",

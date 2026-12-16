@@ -23,7 +23,7 @@ enum ErrorCode {
 const SAVE_FOLDER: String = "user://save/"
 
 static var signals: Signals = Signals.new():
-	set(s):
+	set(_s):
 		pass
 
 static var _data: PackedByteArray = []
