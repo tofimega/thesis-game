@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c4fp3up3t84pd" path="res://scenes/actors/enemy/base/enemy.tscn" id="1_o7i3r"]
 [ext_resource type="Texture2D" uid="uid://dq4etqoupd40r" path="res://assets/images/sprites/enemy/PH_enemy_shield.png" id="2_0sfos"]
-[ext_resource type="Script" uid="uid://d38l3406whcop" path="res://scenes/actors/enemy/base/enemy_state.gd" id="2_a2n5r"]
+[ext_resource type="Script" uid="uid://d38l3406whcop" path="res://scenes/actors/enemy/base/abs_enemy_state.gd" id="2_a2n5r"]
 [ext_resource type="Script" uid="uid://ca0vr628i5ecm" path="res://scenes/actors/enemy/shield/states/block_state.gd" id="3_fdirn"]
 [ext_resource type="Texture2D" uid="uid://cy3cquoje4a0b" path="res://assets/images/sprites/enemy/shield1.png" id="5_fdirn"]
 

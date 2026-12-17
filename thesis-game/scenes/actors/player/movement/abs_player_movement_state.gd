@@ -9,4 +9,4 @@ extends Resource
 
 
 func process_state(player: Player) -> void:
-    process_movement(player)
+	process_movement(player)

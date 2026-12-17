@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5psv0to4oigy"]
 
 [ext_resource type="PackedScene" uid="uid://c4fp3up3t84pd" path="res://scenes/actors/enemy/base/enemy.tscn" id="1_l1883"]
-[ext_resource type="Script" uid="uid://d38l3406whcop" path="res://scenes/actors/enemy/base/enemy_state.gd" id="2_wc1rh"]
+[ext_resource type="Script" uid="uid://d38l3406whcop" path="res://scenes/actors/enemy/base/abs_enemy_state.gd" id="2_wc1rh"]
 [ext_resource type="Script" uid="uid://cjyy862upicdc" path="res://scenes/actors/enemy/chaser/states/patrol_state.gd" id="3_p6hnf"]
 [ext_resource type="Script" uid="uid://ct0ux2q15g2j1" path="res://scenes/actors/enemy/chaser/states/turn_state.gd" id="4_d3sbm"]
 [ext_resource type="Script" uid="uid://u2y7k0m5uym4" path="res://scenes/actors/enemy/chaser/states/hop_state.gd" id="5_p5tfw"]

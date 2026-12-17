@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vybqbdxv6c8q"]
 
 [ext_resource type="PackedScene" uid="uid://bqyvoupjnpe71" path="res://scenes/actors/enemy/shield/type_1/NME_shield_1.tscn" id="1_ld6wu"]
-[ext_resource type="Script" uid="uid://d38l3406whcop" path="res://scenes/actors/enemy/base/enemy_state.gd" id="2_iik3i"]
+[ext_resource type="Script" uid="uid://d38l3406whcop" path="res://scenes/actors/enemy/base/abs_enemy_state.gd" id="2_iik3i"]
 [ext_resource type="Script" uid="uid://ca0vr628i5ecm" path="res://scenes/actors/enemy/shield/states/block_state.gd" id="3_yi7hg"]
 [ext_resource type="PackedScene" uid="uid://w4fjquk3okae" path="res://scenes/actors/bullet/bullet_colliders/simple/simple_collider.tscn" id="4_7aekr"]
 [ext_resource type="Script" uid="uid://cvs8a01csxc7t" path="res://scripts/shared_actor_components/targeter.gd" id="4_iik3i"]
