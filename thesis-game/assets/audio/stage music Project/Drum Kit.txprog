@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<tx:program tx:quality="Default" tx:name="Drum Kit" xsi:schemaLocation="http://www.tx16wx.com/3.0/ program"
+   tx:created-by="30700" xmlns:tx="http://www.tx16wx.com/3.0/program"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <tx:wave tx:path="Samples\Sample 37.wav" tx:id="0" tx:root="A4">
+      <tx:bounds tx:high-vel="127" tx:low-key="C-1" tx:high-key="G9" tx:low-vel="0"/>
+   </tx:wave>
+   <tx:wave tx:path="Samples\Sample 39.wav" tx:id="1" tx:root="A4">
+      <tx:bounds tx:high-vel="127" tx:low-key="C-1" tx:high-key="G9" tx:low-vel="0"/>
+   </tx:wave>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#8"
+      tx:id="2" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#4"
+      tx:id="3" tx:root="A4"/>
+   <tx:wave tx:path="Samples\Sample 38.wav" tx:id="4" tx:root="F5">
+      <tx:loop tx:name="1" tx:end="7632" tx:mode="Forward" tx:start="4800"/>
+      <tx:bounds tx:high-vel="127" tx:low-key="C-1" tx:high-key="G9" tx:low-vel="0"/>
+   </tx:wave>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#19"
+      tx:id="5" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#21"
+      tx:id="6" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#31"
+      tx:id="7" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#33"
+      tx:id="8" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#34"
+      tx:id="9" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#36"
+      tx:id="10" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#37"
+      tx:id="11" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#53"
+      tx:id="12" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#54"
+      tx:id="13" tx:root="A4"/>
+   <tx:wave tx:path="Samples\Sample 39-2.wav" tx:id="14" tx:root="A4">
+      <tx:bounds tx:high-vel="127" tx:low-key="C-1" tx:high-key="G9" tx:low-vel="0"/>
+   </tx:wave>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#57"
+      tx:id="15" tx:root="A4"/>
+   <tx:wave tx:path="sf2:///D:/my%20music/ableton%20projects/soundfonts/The%20Ultimate%20SoundFont%20Pack/Final%20Fantasy%20VI.sf2?samples#58"
+      tx:id="16" tx:root="A4"/>
+   <tx:bounds tx:high-vel="127" tx:low-key="C-1" tx:high-key="G9" tx:low-vel="0"/>
+   <tx:soundshape tx:id="afe2dab4-bbd0-4eee-b176-3414baa10907" tx:name="Instr bnk0 num39" tx:pan="0%"
+      tx:unison-depth="100%" tx:unison="1" tx:pwm="0%" tx:volume="0 dB" tx:glide-mode="Held" tx:unison-spread="0Ct"
+      tx:unison-pan="100%" tx:unison-start="0ms" tx:unison-cyclic-spread="false">
+      <tx:aeg tx:attack="0ms" tx:attack-shape="-100%" tx:decay1="902ms" tx:decay1-shape="-100%" tx:decay2="500ms"
+         tx:decay2-shape="-100%" tx:release="50.0ms" tx:release-shape="-100%" tx:level1="0 dB" tx:level2="-inf dB"
+         tx:sustain="-inf dB"/>
+      <tx:env1 tx:amp="0 dB" tx:level0="0%" tx:level1="100%" tx:level2="100%" tx:level3="0%" tx:time1="0ms"
+         tx:time2="0ms" tx:time3="0ms" tx:shape1="-100%" tx:shape2="-100%" tx:shape3="-100%"/>
+      <tx:lfo2 tx:rate="0.5Hz" tx:fade-in="0ms" tx:beat="1/16" tx:mode="Normal" tx:sync="Key" tx:pos="0%" tx:amp="0%"
+         tx:type="Sinus"/>
+      <tx:filter1 tx:type="LowPass" tx:cutoff="20kHz" tx:resonance="0%" tx:drive="0%" tx:slope="12dB"/>
+      <tx:send tx:level="0 dB"/>
+      <tx:send tx:level="0 dB"/>
+      <tx:send tx:level="0 dB"/>
+      <tx:modulation>
+         <tx:entry tx:source="Pitchbend" tx:destination="Pitch" tx:amount="200Ct">
+            <tx:src-curve tx:smooth="true" tx:shape="Linear"/>
+            <tx:via-curve tx:smooth="true" tx:shape="Linear"/>
+         </tx:entry>
+         <tx:entry tx:source="Mod Wheel" tx:destination="LFO2 Amp" tx:amount="100%">
+            <tx:src-curve tx:smooth="true" tx:shape="Linear"/>
+            <tx:via-curve tx:smooth="true" tx:shape="Linear"/>
+         </tx:entry>
+         <tx:entry tx:source="ENV1" tx:destination="Filter 1 Freq" tx:amount="0Ct">
+            <tx:src-curve tx:smooth="true" tx:shape="Linear"/>
+            <tx:via-curve tx:smooth="true" tx:shape="Linear"/>
+         </tx:entry>
+         <tx:entry tx:source="ENV1" tx:destination="Pitch" tx:amount="0Ct">
+            <tx:src-curve tx:smooth="true" tx:shape="Linear"/>
+            <tx:via-curve tx:smooth="true" tx:shape="Linear"/>
+         </tx:entry>
+         <tx:entry tx:source="LFO1" tx:destination="Filter 1 Freq" tx:amount="0Ct">
+            <tx:src-curve tx:smooth="true" tx:shape="Linear"/>
+            <tx:via-curve tx:smooth="true" tx:shape="Linear"/>
+         </tx:entry>
+         <tx:entry tx:source="LFO1" tx:destination="Pitch" tx:amount="0Ct">
+            <tx:src-curve tx:smooth="true" tx:shape="Linear"/>
+            <tx:via-curve tx:smooth="true" tx:shape="Linear"/>
+         </tx:entry>
+         <tx:entry tx:source="LFO1" tx:destination="Volume" tx:amount="0 dB">
+            <tx:src-curve tx:smooth="true" tx:shape="Linear"/>
+            <tx:via-curve tx:smooth="true" tx:shape="Linear"/>
+         </tx:entry>
+         <tx:entry tx:source="LFO2" tx:destination="Pitch" tx:amount="0Ct">
+            <tx:src-curve tx:smooth="true" tx:shape="Linear"/>
+            <tx:via-curve tx:smooth="true" tx:shape="Linear"/>
+         </tx:entry>
+      </tx:modulation>
+   </tx:soundshape>
+   <tx:group tx:name="Instr bnk0 num39" tx:volume="0 dB" tx:pan="0%" tx:coarse="0" tx:fine="0" tx:playmode="Normal"
+      tx:polymode="Poly" tx:playback="Resample" tx:noteprio="Last" tx:scale="100" tx:choke-group="0" tx:output="--"
+      tx:quality="Default" tx:color="aliceblue" tx:soundshape="afe2dab4-bbd0-4eee-b176-3414baa10907">
+      <tx:region tx:mode="DFD" tx:attenuation="0 dB" tx:pan="0%" tx:wave="0" tx:root="F4" tx:fine="30">
+         <tx:bounds tx:high-vel="127" tx:low-key="G4" tx:low-vel="0" tx:high-key="G4"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="1" tx:root="C4" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="C4" tx:low-vel="0" tx:high-key="C4"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="2" tx:root="D4" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="D4" tx:low-vel="0" tx:high-key="D4"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="3" tx:root="F4" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="F4" tx:low-vel="0" tx:high-key="F4"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:loop="0" tx:release="0" tx:wave="4">
+         <tx:bounds tx:high-vel="127" tx:low-key="A4" tx:low-vel="0" tx:high-key="A4"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="5" tx:root="B4" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="B4" tx:low-vel="0" tx:high-key="B4"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="6" tx:root="C5" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="C5" tx:low-vel="0" tx:high-key="C5"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="7" tx:root="C#4" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="C#4" tx:low-vel="0" tx:high-key="C#4"/>
+      </tx:region>
+      <tx:region tx:mode="DFD" tx:attenuation="0 dB" tx:pan="0%" tx:wave="8" tx:root="D5" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="D5" tx:low-vel="0" tx:high-key="D5"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="9">
+         <tx:bounds tx:high-vel="127" tx:low-key="D#4" tx:low-vel="0" tx:high-key="D#4"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="10" tx:root="E5" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="E5" tx:low-vel="0" tx:high-key="E5"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="11" tx:root="F5" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="F5" tx:low-vel="0" tx:high-key="F5"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="12" tx:root="G5" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="G5" tx:low-vel="0" tx:high-key="G5"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="13" tx:root="A5" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="A5" tx:low-vel="0" tx:high-key="A5"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="14" tx:root="E4" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="E4" tx:low-vel="0" tx:high-key="E4"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="15" tx:root="B5" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="B5" tx:low-vel="0" tx:high-key="B5"/>
+      </tx:region>
+      <tx:region tx:mode="RAM" tx:attenuation="0 dB" tx:pan="0%" tx:wave="16" tx:root="C6" tx:fine="0">
+         <tx:bounds tx:high-vel="127" tx:low-key="C6" tx:low-vel="0" tx:high-key="C6"/>
+      </tx:region>
+   </tx:group>
+</tx:program>

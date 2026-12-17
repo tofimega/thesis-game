@@ -67,7 +67,7 @@ func source_out(_b: Node2D) -> void:
 	damage_sources -= 1
 	if damage_sources < 0: damage_sources = 0
 	if hit_taken and damage_sources == 0:
-		if invincibility_timer: invincibility_timer.start(invincible_time)
+		if invincibility_timer and invincibility_timer.is_inside_tree(): invincibility_timer.start(invincible_time)
 		hit_taken = false
 
 

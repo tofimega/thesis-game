@@ -1,6 +1,8 @@
 class_name GameScene
 extends Node2D
 
+const STAGE_MUSIC: AudioStream = preload("uid://cwmullrshq7k")
+
 @export var level_map: LevelMap
 @export var camera_scroll_speed: float = 100
 
@@ -21,21 +23,21 @@ var _current_level: Level = null
 func initialize_game(level_index: int, level_map: LevelMap = null) -> void:
 	if level_map != null: self.level_map = level_map
 	_level_index = level_index - 1
+
 	start_level()
 
 
 func load_level(index: int) -> void:
-	assert(level_map.map.size() > index, "Level map has no level with index "+str(index))
+	assert(level_map.map.size() > index, "Level map has no level with index " + str(index))
 	_level_index = index
 	clear_level()
 	var level_scene: PackedScene = load(level_map.map[_level_index])
-
-	set_player_powerup(find_powerup(index-1))
-	if last_powerup !=null:
+	set_player_powerup(find_powerup(index - 1))
+	if last_powerup != null:
 		SceneControl.powerup_icon.texture = last_powerup.get_texture()
 		SceneControl.powerup_icon.visible = true
 
-	assert(level_scene.can_instantiate(), "Level scene ("+level_scene.resource_path+") could not be loaded")
+	assert(level_scene.can_instantiate(), "Level scene (" + level_scene.resource_path + ") could not be loaded")
 	_current_level = level_scene.instantiate()
 	_level_holder.add_child(_current_level)
 	_current_level.room_over.connect(next_room)
@@ -92,6 +94,7 @@ func next_level() -> void:
 
 
 func reset_level() -> void:
+	Audio.stop_music(.5)
 	_level_index -= 1
 	_current_level.unload_room()
 	carry_controller.stop()
@@ -103,6 +106,7 @@ func reset_level() -> void:
 
 
 func game_end_sequence() -> void:
+	Audio.stop_music()
 	SceneControl.back_to_menu(MenuScene.MenuPanel.TITLE)
 
 
@@ -148,6 +152,7 @@ func level_end_sequence() -> void:
 
 func start_level() -> void:
 	load_level(_level_index + 1)
+	Audio.play_music(STAGE_MUSIC)
 	camera_2d.position = Vector2.ZERO
 	next_room()
 

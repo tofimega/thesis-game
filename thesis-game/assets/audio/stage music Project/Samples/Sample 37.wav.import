@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dnv0p38nw81fb"
+path="res://.godot/imported/Sample 37.wav-1dcf671f0a958d850d8c2e19a1869564.sample"
+
+[deps]
+
+source_file="res://assets/audio/stage music Project/Samples/Sample 37.wav"
+dest_files=["res://.godot/imported/Sample 37.wav-1dcf671f0a958d850d8c2e19a1869564.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
