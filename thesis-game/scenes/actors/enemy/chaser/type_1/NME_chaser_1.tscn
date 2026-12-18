@@ -49,7 +49,6 @@ metadata/_custom_type_script = "uid://cjyy862upicdc"
 [sub_resource type="Resource" id="Resource_jortu"]
 script = ExtResource("6_07s2y")
 distance = 8.0
-bounce_sfx = ExtResource("6_me4i1")
 timer = NodePath("BounceTimer")
 signal_switches = Dictionary[StringName, int]({
 &"time_over": 5
@@ -210,3 +209,8 @@ one_shot = true
 [node name="AnimationHandler" parent="." index="12" unique_id=1893500937]
 sprite_frames = SubResource("SpriteFrames_urqa0")
 frame_progress = 0.7133741
+
+[node name="EnemyStateSound" parent="." index="15" unique_id=1995684710]
+state_enter = Dictionary[int, AudioStream]({
+4: ExtResource("6_me4i1")
+})

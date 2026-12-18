@@ -2,6 +2,7 @@ class_name Enemy
 extends CharacterBody2D
 
 signal kill_me
+signal state_changed(state_id: int)
 
 @export var states: Array[EnemyState]
 @export var counted: bool = false
@@ -35,7 +36,6 @@ func _ready() -> void:
 		s.init_state(self)
 		for sw: StringName in s.signal_switches:
 			assert(s.has_signal(sw), "State " + str(i) + " has no signal with name " + sw)
-	# assert(states.has(s.signal_switches[sw]), "State machine does not have this state registered")
 	if !states.is_empty(): _switch_state(0)
 
 
@@ -63,6 +63,7 @@ func _switch_state(state: int) -> void:
 	bomb_damage_taker.ignore_exclusions = current_state.ignore_block_direction
 	sprite_flicker.flicker = current_state.can_explode
 	current_state.enter_state(self)
+	state_changed.emit(state)
 
 
 func _on_damage_taker_hit(_from: Vector2) -> void:

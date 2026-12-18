@@ -9,6 +9,10 @@
 [ext_resource type="Material" uid="uid://d12bjsnchxrar" path="res://assets/materials/enemy_flicker.tres" id="6_gmiaa"]
 [ext_resource type="PackedScene" uid="uid://ltde63n4iguk" path="res://scenes/actors/shared/animation_handler/animation_handler.tscn" id="6_xh2j2"]
 [ext_resource type="Script" uid="uid://dak8vcsdcvjrn" path="res://scenes/actors/enemy/base/enemy_sprite_flicker.gd" id="9_wa3by"]
+[ext_resource type="Script" uid="uid://e1a8clv3d40s" path="res://scripts/shared_actor_components/one_shot_sound.gd" id="10_if4cg"]
+[ext_resource type="AudioStream" uid="uid://d1ldhaoscpovb" path="res://assets/audio/mysterious.wav" id="11_n0l4g"]
+[ext_resource type="Script" uid="uid://bva2qufoeu3o3" path="res://scenes/actors/enemy/base/enemy_state_sound.gd" id="11_xvk4r"]
+[ext_resource type="AudioStream" uid="uid://cnt7dcamsns62" path="res://assets/audio/button_press.wav" id="12_mx705"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xvk4r"]
 atlas = ExtResource("5_q6631")
@@ -79,6 +83,22 @@ direction = NodePath("../Direction")
 script = ExtResource("9_wa3by")
 sprite = NodePath("..")
 
+[node name="DamageSound" type="Node" parent="." unique_id=287524326]
+script = ExtResource("10_if4cg")
+audio = ExtResource("11_n0l4g")
+metadata/_custom_type_script = "uid://e1a8clv3d40s"
+
+[node name="DeathSound" type="Node" parent="." unique_id=1555252650]
+script = ExtResource("10_if4cg")
+audio = ExtResource("12_mx705")
+metadata/_custom_type_script = "uid://e1a8clv3d40s"
+
+[node name="EnemyStateSound" type="Node" parent="." unique_id=1995684710]
+script = ExtResource("11_xvk4r")
+
+[connection signal="kill_me" from="." to="DeathSound" method="play"]
+[connection signal="state_changed" from="." to="EnemyStateSound" method="play_enter"]
+[connection signal="health_changed" from="Health" to="DamageSound" method="play" unbinds=1]
 [connection signal="health_depleted" from="Health" to="." method="_on_health_depleted"]
 [connection signal="hit" from="DamageTaker" to="." method="_on_damage_taker_hit"]
 [connection signal="hit" from="DamageTaker" to="AnimationHandler" method="set_flicker" unbinds=1 binds= [true]]

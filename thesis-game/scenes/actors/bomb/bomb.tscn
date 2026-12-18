@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bqumgaw7oq038" path="res://assets/images/sprites/bomb/bomb.png" id="1_ei48f"]
 [ext_resource type="Texture2D" uid="uid://cxysss2857v3e" path="res://assets/images/sprites/shadow.png" id="3_2frx6"]
 [ext_resource type="Texture2D" uid="uid://d1sqssrp25tpd" path="res://assets/images/sprites/spark.png" id="4_nc5uk"]
+[ext_resource type="Script" uid="uid://e1a8clv3d40s" path="res://scripts/shared_actor_components/one_shot_sound.gd" id="5_u045y"]
+[ext_resource type="AudioStream" uid="uid://cpxnihifm2dd3" path="res://assets/audio/explosion.wav" id="6_mqlc1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bkw70"]
 atlas = ExtResource("1_ei48f")
@@ -110,6 +112,12 @@ monitorable = false
 position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_mgg8m")
 
+[node name="OneShotSound" type="Node" parent="." unique_id=1982493231]
+script = ExtResource("5_u045y")
+audio = ExtResource("6_mqlc1")
+metadata/_custom_type_script = "uid://e1a8clv3d40s"
+
+[connection signal="exploded" from="." to="OneShotSound" method="play"]
 [connection signal="timeout" from="Fuse1" to="." method="begin_short_fuse"]
 [connection signal="timeout" from="ShortFuse" to="." method="explode"]
 [connection signal="area_entered" from="HitBox" to="." method="explode" unbinds=1]

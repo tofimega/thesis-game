@@ -8,6 +8,7 @@ extends Node2D
 
 func try_carry() -> void:
 	if bomb.bomb_mode != Bomb.BombMode.INACTIVE: return
+	if !bomb.is_inside_tree(): add_child(bomb)
 	player.do_carry(bomb)
 
 
@@ -18,6 +19,7 @@ func try_throw() -> void:
 
 func on_explosion() -> void:
 	player.reset_carry_state()
+	if bomb.is_inside_tree(): remove_child(bomb)
 	explosion.spawn(bomb.global_position)
 
 func try_drop()->void:
@@ -32,6 +34,7 @@ func stop() -> void:
 	player.carry_handler.set_process_input(false)
 	player.visible = false
 	bomb.cancel_explosion()
+	if bomb.is_inside_tree(): remove_child(bomb)
 	explosion.stop()
 
 

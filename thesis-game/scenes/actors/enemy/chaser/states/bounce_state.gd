@@ -2,12 +2,10 @@ class_name BounceState
 extends HopState
 
 @export var distance: float = 16
-@export var bounce_sfx: AudioStream = null
 
 
 func enter_state(_enemy: Enemy) -> void:
 	super(_enemy)
-	if bounce_sfx: Audio.play_one_shot(bounce_sfx)
 	_enemy.direction.set_dir_from_vector(-_enemy.direction.get_vector())
 
 

@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 
 [audio]
 
+buses/default_bus_layout="uid://bhfxm3bs1s7g1"
 buses/gui_theme_bus=&"Sounds"
 
 [autoload]

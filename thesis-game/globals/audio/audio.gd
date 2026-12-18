@@ -7,7 +7,7 @@ var _fade_tween: Tween
 @onready var _one_shot: Node = $OneShot
 
 
-func play_one_shot(sound: AudioStream) -> void:
+func play_one_shot(sound: AudioStream, volume: float = 1.0) -> void:
 	var a: AudioStreamPlayer
 
 	if _available_players.is_empty():
@@ -19,7 +19,7 @@ func play_one_shot(sound: AudioStream) -> void:
 	else:
 		a = _available_players.pop_back()
 		a.stream = sound
-
+	a.volume_linear = volume
 	a.finished.connect(_free_player.bind(a), CONNECT_ONE_SHOT)
 	_one_shot.add_child(a)
 
